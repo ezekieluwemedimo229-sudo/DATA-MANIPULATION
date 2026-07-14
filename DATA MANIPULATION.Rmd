@@ -1,0 +1,104 @@
+---
+title: "data manipulation"
+output: html_document
+date: "2026-07-13"
+---
+
+```{r}
+  install.packages('tidyverse')
+```
+```{r}
+library("tidyverse")
+library("gapminder")
+```
+
+
+```{r}
+glimpse(gapminder)
+#do not use quotation marks for the glimpse function, use it only when you want to load the library
+```
+
+```{r}
+head(gapminder)
+```
+```{r}
+summary(gapminder)
+```
+```{r}
+gapminder[gapminder$year==1957,]
+```
+```{r}
+gapminder |> filter(year==1957)
+```
+```{r}
+gapminder |> filter(country == 'China' & year == 1957)
+
+```
+```{r}
+gapminder |> arrange(lifeExp)
+```
+```{r}
+gapminder |> arrange(desc(lifeExp))
+
+#desc is used to show the highest 
+```
+```{r}
+gapminder |> arrange(desc(gdpPercap))
+
+```
+```{r}
+gapminder |> arrange(desc(pop))
+
+```
+#filter for the year 1957, then arrange in descending order of population
+```{r}
+gapminder |> filter(year==1957) |> arrange(desc(pop))
+
+```
+```{r}
+gapminder |> filter(year<2000 & year > 1960) |> arrange(desc(gdpPercap))
+```
+```{r}
+gapminder1 = gapminder |> mutate(lifeExp = lifeExp*12)
+```
+#the mutate verb is used to change or create a column
+
+```{r}
+gapminder |> filter(year==2007) |> mutate(lifeExpMonths = 12* lifeExp) |> arrange(desc(lifeExpMonths))
+```
+
+```{r}
+#comparing population and gdpercap
+#create a scatter plot with pop on the x axiS AND gdpercap on the y axis
+gapminder_1952=gapminder |> filter(year == 1952)#this assigns the code action to gampminder_1952
+
+```
+```{r}
+ggplot(data=gapminder_1952,aes(x=pop, y=gdpPercap))+
+  geom_point()+
+scale_x_log10()+scale_y_log10()
+```
+
+```{r}
+ggplot(data=gapminder_1952,aes(x=pop, y=lifeExp))+
+  geom_point()+
+  scale_x_log10()
+```
+```{r}
+ggplot(data=gapminder_1952,aes(x=gdpPercap, y=lifeExp))+
+  geom_point()+
+  scale_x_log10()
+  
+```
+```{r}
+ggplot(data=gapminder_1952,aes(x=gdpPercap, y=lifeExp, color='red'))+
+  geom_point()+
+  scale_x_log10()
+  
+```
+```{r}
+ggplot(data=gapminder_1952,aes(x=gdpPercap, y=lifeExp, color='red'))+
+  geom_line()+
+  scale_x_log10()
+```
+

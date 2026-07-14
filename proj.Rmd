@@ -32,5 +32,43 @@ proj_1 |> arrange (desc(`Industry Rank`))
 #show only top three companies
 proj_1 |> filter(`Industry Rank` == 3)
 ```
+```{r}
+#conver all star rank to numeric
+proj_1 |> mutate(All_Star_Rank = as.numeric(`Current All Star Rank`))
+```
+```{r}
+#create a performance category
+proj_1 |> mutate(performance = ifelse(`Industry Rank` <=3, "Top performer", "Average performer"))
+```
+```{r}
+#filter and arrabge together
+proj_1 |> filter(`Industry Rank` ==5) |> arrange(`Industry Rank`)
+```
+```{r}
+#renaming column names
+colnames(proj_1) [c(1,2,5,7)]=c("Comp_Link", "order_no", "current_all_star_rank", "indust_rank")
+summary(proj_1)
+proj_1[sapply(proj_1, FUN = is.character)]
 
+```
+```{r}
+glimpse(proj_1)
+```
+
+```{r}
+summary(proj_1)
+```
+```{r}
+proj_1$Country=factor(proj_1$Country)#this changes the column to a categorical data instead of just a character set
+summary(proj_1)
+proj_1$Industry=factor(proj_1$Industry)#this changes the column to a categorical data instead of just a character set
+summary(proj_1)
+proj_1$`Industry Rank`=factor(proj_1$`Industry Rank`)#this changes the column to a categorical data instead of just a character set
+summary(proj_1)
+```
+```{r}
+proj_1[sapply(proj_1, FUN = is.character)]#this calls the columns that are characters
+proj_1[sapply(proj_1, FUN = is.character)]=lapply(proj_1[sapply(proj_1, FUN = is.character)],as.factor)
+proj_1
+```
 
