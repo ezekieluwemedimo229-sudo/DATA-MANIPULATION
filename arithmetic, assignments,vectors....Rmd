@@ -1,0 +1,52 @@
+---
+title: "Numeric, arithmetic, assignments and vectors"
+output: html_document
+date: "2026-07-14"
+---
+```{r}
+#basic arithmetics
+2+3
+3+5
+6*5
+9/7
+16/(6+5)
+3^2
+2^3
+
+
+```
+```{r}
+#square root and division/complicated arithmetic operations
+#to find sqrt of any non-zero number you provide the number to x
+sqrt(x=9)
+sqrt(x=3*2)
+sqrt(2.768)
+sqrt(2+47)
+#___________________________________________
+#when using R, you breakdown complex arithmetics
+10^2 +3*60/8-3
+5^3*(6-2)/(61-3+4)
+(0.44*(1-0.44)/34)^(1/2)
+```
+```{r}
+#logarithms and exponentials
+#fiding logarithmof 243, base 3
+log(x=243, base=3)
+#for exponential, normally we have e^x, for exponentiaal using r, we represent thenumber by x
+exp(x=3)
+#for natural log, we have;
+log(x=2.3097)
+```
+```{r}
+#EXCERCISE 2.1
+#a)
+(6*2.3+42)/3^(4.2-3.62)
+#b)
+
+#c)
+sqrt(25.2+15+16.44+15.3+18.6*(1/2))
+#d)
+log(0.3)
+
+```
+
