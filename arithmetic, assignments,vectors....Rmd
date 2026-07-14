@@ -42,11 +42,43 @@ log(x=2.3097)
 #a)
 (6*2.3+42)/3^(4.2-3.62)
 #b)
+(-4)^2+2
+-4^2+2
+(-4)^(2+2)
+-4^(2+2)
 
 #c)
 sqrt(25.2+15+16.44+15.3+18.6*(1/2))
 #d)
 log(0.3)
+exp(x=-1.203973)
+-0.0000000423546322
 
 ```
+#assigning objects, we use <- or =, it does the same work
+```{r}
+x = -5
+x
+x = x+1
+x#call x to give the value
+mynumber = 45.2
+y = mynumber*x
+y
+ls()#revealsnames of objects used in the workspace in aphabetical order
+```
+```{r}
+#excercise2.2
+a = 3^2*4^(1/8)
+a
+b = a/2.33
+b
+c = -8.2*10^-13
+c
+d = b*c
+```
+```{r}
+#vectors
+
+```
+
 
