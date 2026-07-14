@@ -1,0 +1,36 @@
+---
+title: "data manipulation2"
+output: html_document
+date: "2026-07-13"
+---
+
+```{r}
+library("tidyverse")
+
+```
+
+```{r}
+proj_1 <- read_csv("C:/Users/my uwem/Downloads/Worlds Most Admired Companies 2022 Fortune  copy.csv")
+proj_1
+```
+
+```{r}
+proj_1 |> select(Country) |> filter(Country != "USA")
+```
+```{r}
+proj_1 |> summary(proj_1)
+```
+```{r}
+#arrange companies by rank(best to worst)
+proj_1 |> arrange(`Industry Rank`)
+```
+```{r}
+#arrange companies by rank( worst to best)
+proj_1 |> arrange (desc(`Industry Rank`))
+```
+```{r}
+#show only top three companies
+proj_1 |> filter(`Industry Rank` == 3)
+```
+
+
