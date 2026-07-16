@@ -12,7 +12,7 @@
 
 <meta name="date" content="2026-07-14" />
 
-<title>Numeric, arithmetic, assignments and vectors</title>
+<title>CHAPTER 2;SIMPLE MATHE OPTs, SEQUENCE, VECTORS, REPITITIONS, SORTING, SUBSETTING</title>
 
 <script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
 // be compatible with the behavior of Pandoc < 2.8).
@@ -349,8 +349,8 @@ display: none;
 
 
 
-<h1 class="title toc-ignore">Numeric, arithmetic, assignments and
-vectors</h1>
+<h1 class="title toc-ignore">CHAPTER 2;SIMPLE MATHE OPTs, SEQUENCE,
+VECTORS, REPITITIONS, SORTING, SUBSETTING</h1>
 <h4 class="date">2026-07-14</h4>
 
 </div>
@@ -404,13 +404,237 @@ log(x=2.3097)</code></pre>
 (6*2.3+42)/3^(4.2-3.62)</code></pre>
 <pre><code>## [1] 29.50556</code></pre>
 <pre class="r"><code>#b)
-
-#c)
+(-4)^2+2</code></pre>
+<pre><code>## [1] 18</code></pre>
+<pre class="r"><code>-4^2+2</code></pre>
+<pre><code>## [1] -14</code></pre>
+<pre class="r"><code>(-4)^(2+2)</code></pre>
+<pre><code>## [1] 256</code></pre>
+<pre class="r"><code>-4^(2+2)</code></pre>
+<pre><code>## [1] -256</code></pre>
+<pre class="r"><code>#c)
 sqrt(25.2+15+16.44+15.3+18.6*(1/2))</code></pre>
 <pre><code>## [1] 9.013323</code></pre>
 <pre class="r"><code>#d)
 log(0.3)</code></pre>
 <pre><code>## [1] -1.203973</code></pre>
+<pre class="r"><code>exp(x=-1.203973)</code></pre>
+<pre><code>## [1] 0.2999999</code></pre>
+<pre class="r"><code>-0.0000000423546322</code></pre>
+<pre><code>## [1] -4.235463e-08</code></pre>
+<p>#assigning objects, we use &lt;- or =, it does the same work</p>
+<pre class="r"><code>x = -5
+x</code></pre>
+<pre><code>## [1] -5</code></pre>
+<pre class="r"><code>x = x+1
+x#call x to give the value</code></pre>
+<pre><code>## [1] -4</code></pre>
+<pre class="r"><code>mynumber = 45.2
+y = mynumber*x
+y</code></pre>
+<pre><code>## [1] -180.8</code></pre>
+<pre class="r"><code>ls()#revealsnames of objects used in the workspace in aphabetical order</code></pre>
+<pre><code>## [1] &quot;mynumber&quot; &quot;x&quot;        &quot;y&quot;</code></pre>
+<pre class="r"><code>#excercise2.2
+a = 3^2*4^(1/8)
+a</code></pre>
+<pre><code>## [1] 10.70286</code></pre>
+<pre class="r"><code>b = a/2.33
+b</code></pre>
+<pre><code>## [1] 4.593504</code></pre>
+<pre class="r"><code>c = -8.2*10^-13
+c</code></pre>
+<pre><code>## [1] -8.2e-13</code></pre>
+<pre class="r"><code>d = b*c</code></pre>
+<pre class="r"><code>#vectors stores multiple vlues of the same classification in a single object or set
+myvec = c(1,2,3,4,5)
+myvec</code></pre>
+<pre><code>## [1] 1 2 3 4 5</code></pre>
+<pre class="r"><code>foo = 32.1
+myvec2 = c(3,-3,2,3.45,1e+03,64^0.5,2+(3-1.1)/9.44,foo)
+myvec2</code></pre>
+<pre><code>## [1]    3.000000   -3.000000    2.000000    3.450000 1000.000000    8.000000
+## [7]    2.201271   32.100000</code></pre>
+<pre class="r"><code>myvec3 = c(myvec2, myvec, foo)
+myvec3</code></pre>
+<pre><code>##  [1]    3.000000   -3.000000    2.000000    3.450000 1000.000000    8.000000
+##  [7]    2.201271   32.100000    1.000000    2.000000    3.000000    4.000000
+## [13]    5.000000   32.100000</code></pre>
+<pre class="r"><code>#sequences, repititions,sorting and lengths
+3:27#runs numbers from 3 to 27</code></pre>
+<pre><code>##  [1]  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27</code></pre>
+<pre class="r"><code>foo = 5.3
+too = foo:(-47+1.5)
+too#prints from the value i foo which is 5.3 tothe solved operatio i brcket which is -44.7</code></pre>
+<pre><code>##  [1]   5.3   4.3   3.3   2.3   1.3   0.3  -0.7  -1.7  -2.7  -3.7  -4.7  -5.7
+## [13]  -6.7  -7.7  -8.7  -9.7 -10.7 -11.7 -12.7 -13.7 -14.7 -15.7 -16.7 -17.7
+## [25] -18.7 -19.7 -20.7 -21.7 -22.7 -23.7 -24.7 -25.7 -26.7 -27.7 -28.7 -29.7
+## [37] -30.7 -31.7 -32.7 -33.7 -34.7 -35.7 -36.7 -37.7 -38.7 -39.7 -40.7 -41.7
+## [49] -42.7 -43.7 -44.7</code></pre>
+<pre class="r"><code>#sequences with seq function
+seq(from=3, to=27, by=2)#from 3 to 27, by an interval of 2</code></pre>
+<pre><code>##  [1]  3  5  7  9 11 13 15 17 19 21 23 25 27</code></pre>
+<pre class="r"><code>#if the last number is greater than the stated to, it may not give exact result
+seq(from = 2, to = 11, by = 2)#the ast number is 10 because the next one wouldbe greater than 11.</code></pre>
+<pre><code>## [1]  2  4  6  8 10</code></pre>
+<pre class="r"><code>#you cn also specify the length using .out function
+seq(from=3, to=27, length.out=40)#here you&#39;re asing for 40 output by 2 intervals</code></pre>
+<pre><code>##  [1]  3.000000  3.615385  4.230769  4.846154  5.461538  6.076923  6.692308
+##  [8]  7.307692  7.923077  8.538462  9.153846  9.769231 10.384615 11.000000
+## [15] 11.615385 12.230769 12.846154 13.461538 14.076923 14.692308 15.307692
+## [22] 15.923077 16.538462 17.153846 17.769231 18.384615 19.000000 19.615385
+## [29] 20.230769 20.846154 21.461538 22.076923 22.692308 23.307692 23.923077
+## [36] 24.538462 25.153846 25.769231 26.384615 27.000000</code></pre>
+<pre class="r"><code>seq(from=3, to=100,length.out=30)</code></pre>
+<pre><code>##  [1]   3.000000   6.344828   9.689655  13.034483  16.379310  19.724138
+##  [7]  23.068966  26.413793  29.758621  33.103448  36.448276  39.793103
+## [13]  43.137931  46.482759  49.827586  53.172414  56.517241  59.862069
+## [19]  63.206897  66.551724  69.896552  73.241379  76.586207  79.931034
+## [25]  83.275862  86.620690  89.965517  93.310345  96.655172 100.000000</code></pre>
+<pre class="r"><code>myseq = seq(from=3, to=60, by=2.5)
+myseq</code></pre>
+<pre><code>##  [1]  3.0  5.5  8.0 10.5 13.0 15.5 18.0 20.5 23.0 25.5 28.0 30.5 33.0 35.5 38.0
+## [16] 40.5 43.0 45.5 48.0 50.5 53.0 55.5 58.0</code></pre>
+<pre class="r"><code>foo =10
+myseq2 = seq(from=foo, to=100, by=2)
+myseq2</code></pre>
+<pre><code>##  [1]  10  12  14  16  18  20  22  24  26  28  30  32  34  36  38  40  42  44  46
+## [20]  48  50  52  54  56  58  60  62  64  66  68  70  72  74  76  78  80  82  84
+## [39]  86  88  90  92  94  96  98 100</code></pre>
+<pre class="r"><code>myseq3 = seq(from= foo, to=(70+2)/2, length.out=20)
+myseq3</code></pre>
+<pre><code>##  [1] 10.00000 11.36842 12.73684 14.10526 15.47368 16.84211 18.21053 19.57895
+##  [9] 20.94737 22.31579 23.68421 25.05263 26.42105 27.78947 29.15789 30.52632
+## [17] 31.89474 33.26316 34.63158 36.00000</code></pre>
+<pre class="r"><code>#repitition
+rep(x=1, times=10)</code></pre>
+<pre><code>##  [1] 1 1 1 1 1 1 1 1 1 1</code></pre>
+<pre class="r"><code>rep(x=c(3,6,9,12,15), times=4)</code></pre>
+<pre><code>##  [1]  3  6  9 12 15  3  6  9 12 15  3  6  9 12 15  3  6  9 12 15</code></pre>
+<pre class="r"><code>rep(x=c(3,6,9), times=4, each=2)</code></pre>
+<pre><code>##  [1] 3 3 6 6 9 9 3 3 6 6 9 9 3 3 6 6 9 9 3 3 6 6 9 9</code></pre>
+<pre class="r"><code>foo = 4
+c(3,6,9, rep(x=32, times=foo+1))</code></pre>
+<pre><code>## [1]  3  6  9 32 32 32 32 32</code></pre>
+<pre class="r"><code>seq(from=-2, to=20, length.out=foo+1)</code></pre>
+<pre><code>## [1] -2.0  3.5  9.0 14.5 20.0</code></pre>
+<pre class="r"><code>rep(x=c(3,6,9), times=4, each=3)</code></pre>
+<pre><code>##  [1] 3 3 3 6 6 6 9 9 9 3 3 3 6 6 6 9 9 9 3 3 3 6 6 6 9 9 9 3 3 3 6 6 6 9 9 9</code></pre>
+<pre class="r"><code>#sort, decreasing=false(smallest to largest), decreasing=true(from largest to smallest)</code></pre>
+<pre class="r"><code>#excercise 2.3
+#a)
+myseq4= seq(from =5, to=11, by=0.3)
+myseq4</code></pre>
+<pre><code>##  [1]  5.0  5.3  5.6  5.9  6.2  6.5  6.8  7.1  7.4  7.7  8.0  8.3  8.6  8.9  9.2
+## [16]  9.5  9.8 10.1 10.4 10.7 11.0</code></pre>
+<pre class="r"><code>#b)
+myseq5= seq(from =-11, to=5, by=0.3)
+myseq5</code></pre>
+<pre><code>##  [1] -11.0 -10.7 -10.4 -10.1  -9.8  -9.5  -9.2  -8.9  -8.6  -8.3  -8.0  -7.7
+## [13]  -7.4  -7.1  -6.8  -6.5  -6.2  -5.9  -5.6  -5.3  -5.0  -4.7  -4.4  -4.1
+## [25]  -3.8  -3.5  -3.2  -2.9  -2.6  -2.3  -2.0  -1.7  -1.4  -1.1  -0.8  -0.5
+## [37]  -0.2   0.1   0.4   0.7   1.0   1.3   1.6   1.9   2.2   2.5   2.8   3.1
+## [49]   3.4   3.7   4.0   4.3   4.6   4.9</code></pre>
+<pre class="r"><code>#c)
+c=rep(x=c(1,3,-5,7,9), times=2, each=10)
+c</code></pre>
+<pre><code>##   [1]  1  1  1  1  1  1  1  1  1  1  3  3  3  3  3  3  3  3  3  3 -5 -5 -5 -5 -5
+##  [26] -5 -5 -5 -5 -5  7  7  7  7  7  7  7  7  7  7  9  9  9  9  9  9  9  9  9  9
+##  [51]  1  1  1  1  1  1  1  1  1  1  3  3  3  3  3  3  3  3  3  3 -5 -5 -5 -5 -5
+##  [76] -5 -5 -5 -5 -5  7  7  7  7  7  7  7  7  7  7  9  9  9  9  9  9  9  9  9  9</code></pre>
+<pre class="r"><code>length(c)</code></pre>
+<pre><code>## [1] 100</code></pre>
+<pre class="r"><code>d=sort(c)
+d</code></pre>
+<pre><code>##   [1] -5 -5 -5 -5 -5 -5 -5 -5 -5 -5 -5 -5 -5 -5 -5 -5 -5 -5 -5 -5  1  1  1  1  1
+##  [26]  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  3  3  3  3  3  3  3  3  3  3
+##  [51]  3  3  3  3  3  3  3  3  3  3  7  7  7  7  7  7  7  7  7  7  7  7  7  7  7
+##  [76]  7  7  7  7  7  9  9  9  9  9  9  9  9  9  9  9  9  9  9  9  9  9  9  9  9</code></pre>
+<pre class="r"><code>length(d)</code></pre>
+<pre><code>## [1] 100</code></pre>
+<pre class="r"><code>#d)
+#i
+d=seq(from=6, to=12)
+d</code></pre>
+<pre><code>## [1]  6  7  8  9 10 11 12</code></pre>
+<pre class="r"><code>#ii
+e=rep(x=5.3, times=3)
+e</code></pre>
+<pre><code>## [1] 5.3 5.3 5.3</code></pre>
+<pre class="r"><code>#iii
+f=-3
+f</code></pre>
+<pre><code>## [1] -3</code></pre>
+<pre class="r"><code>#iv
+d=seq(from=102, to=7, length.out=9)
+d</code></pre>
+<pre><code>## [1] 102.000  90.125  78.250  66.375  54.500  42.625  30.750  18.875   7.000</code></pre>
+<pre class="r"><code>length(d)#confirm this aswer</code></pre>
+<pre><code>## [1] 9</code></pre>
+<pre class="r"><code>#subsetting and element extraction
+#subsetting allows you to acess an element in a vector. In simple terms subsetting makes you acess an element in a set
+myveca=c(5,-2.3,4,4,4,6,8,10,40221,-8)
+len=length(x=myveca)
+len</code></pre>
+<pre><code>## [1] 10</code></pre>
+<pre class="r"><code>myveca[1]</code></pre>
+<pre><code>## [1] 5</code></pre>
+<pre class="r"><code>foo=myveca[2]
+foo</code></pre>
+<pre><code>## [1] -2.3</code></pre>
+<pre class="r"><code>hoo=myveca[length(x=myveca)]
+hoo</code></pre>
+<pre><code>## [1] -8</code></pre>
+<pre class="r"><code>loo=length(x=myveca)
+loo</code></pre>
+<pre><code>## [1] 10</code></pre>
+<pre class="r"><code>doo=myveca[hoo-1]
+doo</code></pre>
+<pre><code>## [1]  5.0 -2.3  4.0  4.0  4.0  6.0  8.0 10.0 -8.0</code></pre>
+<pre class="r"><code>#we use - to delete elements in a set
+r=myveca[-2]#it deletes the second element is the set
+r</code></pre>
+<pre><code>## [1]     5     4     4     4     6     8    10 40221    -8</code></pre>
+<pre class="r"><code>1:loo#this shows the elements inside loo</code></pre>
+<pre><code>##  [1]  1  2  3  4  5  6  7  8  9 10</code></pre>
+<pre class="r"><code>#u can use the colon operator to call asequence of elements
+t=myveca[1:4]
+t</code></pre>
+<pre><code>## [1]  5.0 -2.3  4.0  4.0</code></pre>
+<pre class="r"><code>#you can call or subset numbers using vector indexes
+myveca[c(1,3,5)]#returns first, third and fifth element</code></pre>
+<pre><code>## [1] 5 4 4</code></pre>
+<pre class="r"><code>#excercise 2.4
+#a(i)
+#Create and store a vector that contains the following, in this order:– A sequence of length 5 from 3 to 6 (inclusive)– A twofold repetition of the vector c(2,-5.1,-33)– The value 7/42 + 2
+
+bee=seq(from=3, to=6, length.out=5)
+bee</code></pre>
+<pre><code>## [1] 3.00 3.75 4.50 5.25 6.00</code></pre>
+<pre class="r"><code>##a(ii)
+cee=rep(x=c(2,-5.1,-33), times=2)
+cee</code></pre>
+<pre><code>## [1]   2.0  -5.1 -33.0   2.0  -5.1 -33.0</code></pre>
+<pre class="r"><code>#a(iii)
+ad=(7/42)+2
+ad</code></pre>
+<pre><code>## [1] 2.166667</code></pre>
+<pre class="r"><code>bigvec=c(bee, cee, ad)
+bigvec</code></pre>
+<pre><code>##  [1]   3.000000   3.750000   4.500000   5.250000   6.000000   2.000000
+##  [7]  -5.100000 -33.000000   2.000000  -5.100000 -33.000000   2.166667</code></pre>
+<pre class="r"><code>length(bigvec)</code></pre>
+<pre><code>## [1] 12</code></pre>
+<pre class="r"><code>#b extract first and last element from bigvec
+tee=bigvec[c(1,length(bigvec))]
+tee</code></pre>
+<pre><code>## [1] 3.000000 2.166667</code></pre>
+<pre class="r"><code>#c
+#Store as a third object the values returned by omitting the firstand last values of your vector from (a).
+dee=bigvec[-c(1,length(bigvec))]
+dee</code></pre>
+<pre><code>##  [1]   3.75   4.50   5.25   6.00   2.00  -5.10 -33.00   2.00  -5.10 -33.00</code></pre>
+<pre class="r"><code>#d</code></pre>
 
 
 

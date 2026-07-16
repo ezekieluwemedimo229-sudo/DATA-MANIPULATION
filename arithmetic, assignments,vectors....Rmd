@@ -1,5 +1,5 @@
 ---
-title: "Numeric, arithmetic, assignments and vectors"
+title: "CHAPTER 2;SIMPLE MATHE OPTs, SEQUENCE, VECTORS, REPITITIONS, SORTING, SUBSETTING"
 output: html_document
 date: "2026-07-14"
 ---
@@ -77,8 +77,134 @@ c
 d = b*c
 ```
 ```{r}
-#vectors
+#vectors stores multiple vlues of the same classification in a single object or set
+myvec = c(1,2,3,4,5)
+myvec
+foo = 32.1
+myvec2 = c(3,-3,2,3.45,1e+03,64^0.5,2+(3-1.1)/9.44,foo)
+myvec2
+myvec3 = c(myvec2, myvec, foo)
+myvec3
+```
+```{r}
+#sequences, repititions,sorting and lengths
+3:27#runs numbers from 3 to 27
+foo = 5.3
+too = foo:(-47+1.5)
+too#prints from the value i foo which is 5.3 tothe solved operatio i brcket which is -44.7
 
 ```
+```{r}
+#sequences with seq function
+seq(from=3, to=27, by=2)#from 3 to 27, by an interval of 2
+#if the last number is greater than the stated to, it may not give exact result
+seq(from = 2, to = 11, by = 2)#the ast number is 10 because the next one wouldbe greater than 11.
+#you cn also specify the length using .out function
+seq(from=3, to=27, length.out=40)#here you're asing for 40 output by 2 intervals
+seq(from=3, to=100,length.out=30)
 
+```
+```{r}
+myseq = seq(from=3, to=60, by=2.5)
+myseq
+foo =10
+myseq2 = seq(from=foo, to=100, by=2)
+myseq2
+myseq3 = seq(from= foo, to=(70+2)/2, length.out=20)
+myseq3
+```
+```{r}
+#repitition
+rep(x=1, times=10)
+rep(x=c(3,6,9,12,15), times=4)
+rep(x=c(3,6,9), times=4, each=2)
+foo = 4
+c(3,6,9, rep(x=32, times=foo+1))
+seq(from=-2, to=20, length.out=foo+1)
+rep(x=c(3,6,9), times=4, each=3)
+#sort, decreasing=false(smallest to largest), decreasing=true(from largest to smallest)
+
+```
+```{r}
+#excercise 2.3
+#a)
+myseq4= seq(from =5, to=11, by=0.3)
+myseq4
+#b)
+myseq5= seq(from =-11, to=5, by=0.3)
+myseq5
+#c)
+c=rep(x=c(1,3,-5,7,9), times=2, each=10)
+c
+length(c)
+d=sort(c)
+d
+length(d)
+#d)
+#i
+d=seq(from=6, to=12)
+d
+#ii
+e=rep(x=5.3, times=3)
+e
+#iii
+f=-3
+f
+#iv
+d=seq(from=102, to=7, length.out=9)
+d
+length(d)#confirm this aswer
+```
+```{r}
+#subsetting and element extraction
+#subsetting allows you to acess an element in a vector. In simple terms subsetting makes you acess an element in a set
+myveca=c(5,-2.3,4,4,4,6,8,10,40221,-8)
+len=length(x=myveca)
+len
+myveca[1]
+foo=myveca[2]
+foo
+hoo=myveca[length(x=myveca)]
+hoo
+loo=length(x=myveca)
+loo
+doo=myveca[hoo-1]
+doo
+#we use - to delete elements in a set
+r=myveca[-2]#it deletes the second element is the set
+r
+1:loo#this shows the elements inside loo
+#u can use the colon operator to call asequence of elements
+t=myveca[1:4]
+t
+#you can call or subset numbers using vector indexes
+myveca[c(1,3,5)]#returns first, third and fifth element
+```
+```{r}
+#excercise 2.4
+#a(i)
+#Create and store a vector that contains the following, in this order:– A sequence of length 5 from 3 to 6 (inclusive)– A twofold repetition of the vector c(2,-5.1,-33)– The value 7/42 + 2
+
+bee=seq(from=3, to=6, length.out=5)
+bee
+
+##a(ii)
+cee=rep(x=c(2,-5.1,-33), times=2)
+cee
+#a(iii)
+ad=(7/42)+2
+ad
+bigvec=c(bee, cee, ad)
+bigvec
+length(bigvec)
+
+#b extract first and last element from bigvec
+tee=bigvec[c(1,length(bigvec))]
+tee
+#c
+#Store as a third object the values returned by omitting the firstand last values of your vector from (a).
+dee=bigvec[-c(1,length(bigvec))]
+dee
+#d
+```
 
