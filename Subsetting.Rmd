@@ -1,0 +1,39 @@
+---
+title: "Subsetting"
+output: html_document
+date: "2026-07-16"
+---
+```{r}
+myvec = c(5,2.3,4,4,4,6,8,10,40221,-8)
+length(x=myvec)
+#to access the first element
+myvec[1]
+```
+```{r}
+#to acess the second element in the set myvec and naming it myveci element
+myveci=myvec[2]
+myveci
+myvecii=myvec[length(x=myvec)]#the length gave 10, to access the last element in this case it is index 10, we did this, ad it is the same as writing myvec[10]
+myvecii
+myvec3=length(x=myvec)#assigning length of the set to have a name
+myvec3
+myvec4=myvec[myvec3-1]#the - makes it bring the number before the last number
+myvec4
+#to get to know all possible elements/index in the set we use 1:vector that contains the length
+1:myvec3#list out all index/elements in the set myvec
+
+```
+#deleting elements in a set
+```{r}
+myvec[-1]
+myvecb=myvec[-2]
+myvecb
+c=length(myvecb)
+c
+1:c
+```
+```{r}
+
+```
+
+
