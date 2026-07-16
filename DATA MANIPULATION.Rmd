@@ -4,9 +4,8 @@ output: html_document
 date: "2026-07-13"
 ---
 
-```{r}
-  install.packages('tidyverse')
-```
+
+
 ```{r}
 library("tidyverse")
 library("gapminder")
@@ -74,28 +73,33 @@ gapminder_1952=gapminder |> filter(year == 1952)#this assigns the code action to
 
 ```
 ```{r}
-ggplot(data=gapminder_1952,aes(x=pop, y=gdpPercap))+
+ggplot(data=gapminder_1952,aes(x=pop, y=gdpPercap, colour = continent, size = gdpPercap))+
   geom_point()+
-scale_x_log10()+scale_y_log10()
+scale_x_log10()+scale_y_log10()+
+  facet_wrap(~continent)
 ```
 
 ```{r}
 ggplot(data=gapminder_1952,aes(x=pop, y=lifeExp))+
   geom_point()+
-  scale_x_log10()
+  scale_x_log10()+
+  facet_wrap(~pop)
 ```
+
 ```{r}
-ggplot(data=gapminder_1952,aes(x=gdpPercap, y=lifeExp))+
+ggplot(data=gapminder,aes(x=gdpPercap, y=lifeExp, colour = continent))+
   geom_point()+
-  scale_x_log10()
+  scale_x_log10()+facet_wrap(~year)#GROUPS YOUR DATA AND PLOT DIFFERENT GRAPHS IN ONE CANva
   
 ```
+
 ```{r}
 ggplot(data=gapminder_1952,aes(x=gdpPercap, y=lifeExp, color='red'))+
   geom_point()+
   scale_x_log10()
   
 ```
+
 ```{r}
 ggplot(data=gapminder_1952,aes(x=gdpPercap, y=lifeExp, color='red'))+
   geom_line()+

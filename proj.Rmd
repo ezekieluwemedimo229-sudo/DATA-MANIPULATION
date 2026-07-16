@@ -63,12 +63,33 @@ proj_1$Country=factor(proj_1$Country)#this changes the column to a categorical d
 summary(proj_1)
 proj_1$Industry=factor(proj_1$Industry)#this changes the column to a categorical data instead of just a character set
 summary(proj_1)
-proj_1$`Industry Rank`=factor(proj_1$`Industry Rank`)#this changes the column to a categorical data instead of just a character set
+proj_1$indust_rank=factor(proj_1$indust_rank)#this changes the column to a categorical data instead of just a character set
 summary(proj_1)
 ```
 ```{r}
 proj_1[sapply(proj_1, FUN = is.character)]#this calls the columns that are characters
 proj_1[sapply(proj_1, FUN = is.character)]=lapply(proj_1[sapply(proj_1, FUN = is.character)],as.factor)
 proj_1
+```
+p
+```{r}
+proj2 = proj_1 |> select (Country, indust_rank)|> filter(Country != 'USA',)
+proj2
+proj3 = proj_1 |> select(indust_rank, current_all_star_rank )
+proj3
+```
+```{r}
+ggplot(data=proj2, aes (x=indust_rank, y=Country))+
+  geom_point()
+```
+```{r}
+ggplot(data=proj2, aes (x=indust_rank, y=Country))+
+  geom_jitter()
+
+```
+```{r}
+ggplot(data=proj3, aes (y=indust_rank, x=current_all_star_rank, colour = "blue"))+
+  geom_point()
+
 ```
 
